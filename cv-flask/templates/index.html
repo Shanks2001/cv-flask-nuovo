@@ -19,6 +19,7 @@
   <div class="intro">
     <img src="{{ url_for('static', filename='img/foto.jpg') }}" alt="Foto di {{ cv.nome }}">
     <div>
+      <p><strong>{{ cv.ruolo }}</strong></p>
       <p>{{ cv.sommario }}</p>
       <p class="place">{{ icon('map-pin') }} {{ cv.citta }}</p>
       <a class="button" href="mailto:{{ cv.email }}">{{ icon('envelope-simple') }} Scrivimi</a>

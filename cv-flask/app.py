@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 CV = {
     "nome": "Giovanni Tamborrino",
-    "ruolo": "Cybersecurity Enthusiast",
+    "ruolo": "Sviluppo software",
     "citta": "Leporano, Puglia, Italia",
     "email": "tamborrinog6@gmail.com",
     "telefono": "+39 392 466 7154",
@@ -12,8 +12,11 @@ CV = {
     "github": "github.com/Shanks2001",
     "sommario": (
         "Mi sono laureato in Informatica e mi piace capire come viaggiano i dati e dove un sistema può "
-        "rompersi. Ho lavorato con TCP/IP e socket, e mi interessa la sicurezza sia dal lato di chi attacca "
-        "(Red Team) sia di chi difende (Blue Team). Cerco un posto dove imparare sul campo."
+        "rompersi. Programmo in Python, C, C++, PHP e JavaScript e uso la programmazione a oggetti, in "
+        "Python nella tesi e in PHP con Laravel. Lavoro con database relazionali e SQL, uso Git e GitHub "
+        "e ho sviluppato siti e piattaforme web con HTML, CSS e JavaScript. Ho studiato Ingegneria del Software"
+        " e Basi di Dati. Cerco un percorso di formazione con affiancamento in cui imparare nuove tecnologie "
+        "e il mondo del Digital Industrial, e sono disponibile a trasferirmi "
     ),
     "certificazioni": [
         {"nome": "Agents and Workflows", "ente": "OpenAI", "data": "Rilasciata a dicembre 2026, scade a giugno 2027",
