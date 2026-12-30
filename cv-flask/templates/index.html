@@ -1,0 +1,75 @@
+{% macro icon(n) %}<span class="icon" aria-hidden="true">{% include "icons/" ~ n ~ ".svg" %}</span>{% endmacro -%}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ cv.nome }}, cybersecurity</title>
+  <meta name="description" content="CV di {{ cv.nome }}: progetti, certificazioni e contatti.">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="hero">
+  <nav>
+    <a href="#progetti">Progetti</a><a href="#certificazioni">Certificazioni</a>
+    <a href="#percorso">Percorso</a><a href="#contatti">Contatti</a>
+  </nav>
+  <h1>{{ cv.nome.split(' ')[0] }}<br>{{ cv.nome.split(' ')[1:] | join(' ') }}</h1>
+  <div class="intro">
+    <img src="{{ url_for('static', filename='img/foto.jpg') }}" alt="Foto di {{ cv.nome }}">
+    <div>
+      <p>{{ cv.sommario }}</p>
+      <p class="place">{{ icon('map-pin') }} {{ cv.citta }}</p>
+      <a class="button" href="mailto:{{ cv.email }}">{{ icon('envelope-simple') }} Scrivimi</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="progetti">
+    <h2>Cose che ho costruito</h2>
+    <div>
+    {% for p in progetti %}
+      <article>
+        <h3><a href="https://{{ p.link }}" target="_blank" rel="noopener">{{ p.nome | replace('_', ' ') }} {{ icon('arrow-up-right') }}</a></h3>
+        <p>{{ p.descrizione | join(' ') }}</p>
+        <p class="meta">{{ p.periodo }}</p>
+      </article>
+    {% endfor %}
+    </div>
+  </section>
+  <section id="certificazioni">
+    <h2>Certificazioni</h2>
+    <div>
+    {% for c in cv.certificazioni %}
+      <article>
+        <h3>{{ icon('certificate') }} {{ c.nome }}</h3>
+        <p>{{ c.ente }}. {{ c.data }}.</p>
+        <p class="meta">ID credenziale: {{ c.id }}</p>
+        {% if c.link %}<a href="{{ c.link }}" target="_blank" rel="noopener">Mostra credenziale</a>{% endif %}
+      </article>
+    {% endfor %}
+    </div>
+  </section>
+  <section id="percorso">
+    <h2>Percorso e strumenti</h2>
+    <div>
+    {% for e in cv.istruzione %}
+      <article><h3>{{ e.titolo }}</h3><p>{{ e.istituto }}, {{ e.periodo }}</p><p>Tesi: {{ e.tesi }}</p></article>
+    {% endfor %}
+      <dl>
+      {% for k, v in cv.competenze.items() %}<dt>{{ k }}</dt><dd>{{ v | join(', ') }}</dd>{% endfor %}
+        <dt>Lingue</dt><dd>{% for l in cv.lingue %}{{ l.nome }} ({{ l.livello }}){% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+<footer id="contatti">
+  <h2>Scrivimi, rispondo io.</h2>
+  <a href="mailto:{{ cv.email }}">{{ icon('envelope-simple') }} {{ cv.email }}</a>
+  <a href="tel:{{ cv.telefono | replace(' ', '') }}">{{ icon('phone') }} {{ cv.telefono }}</a>
+  <a href="https://{{ cv.linkedin }}" target="_blank" rel="noopener">{{ icon('linkedin-logo') }} LinkedIn</a>
+  <a href="https://{{ cv.github }}" target="_blank" rel="noopener">{{ icon('github-logo') }} GitHub</a>
+</footer>
+</body>
+</html>

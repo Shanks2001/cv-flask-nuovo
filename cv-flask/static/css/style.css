@@ -1,0 +1,39 @@
+:root{--ink:#10232e;--soft:#4a5d66;--paper:#f3f6f5;--line:#c8d3d2;--link:#1c4fb8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Instrument Sans',sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15;margin:0}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--link)}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+/* Sfondo a mesh. Per usare quello di ColorFlow: salva l'immagine come
+   static/img/sfondo.png e aggiungi  url('../img/sfondo.png') center/cover,
+   come primo livello di "background". */
+.hero{padding:24px max(24px,calc((100% - 1040px)/2)) 72px;background:
+ radial-gradient(at 8% 15%,#8fd8c6 0,transparent 50%),
+ radial-gradient(at 85% 5%,#8ea6ff 0,transparent 55%),
+ radial-gradient(at 75% 90%,#ffd37a 0,transparent 50%),
+ radial-gradient(at 20% 95%,#c9b4ff 0,transparent 45%),#dce9ea}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:flex-end;font-weight:600}
+h1{font-size:clamp(3rem,12vw,8.5rem);line-height:.9;letter-spacing:-.04em;margin:72px 0 48px;overflow-wrap:anywhere}
+.intro{display:grid;grid-template-columns:220px minmax(0,34rem);gap:40px;align-items:start}
+.intro img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:110px 110px 6px 6px}
+.intro p{margin:0 0 16px}
+.button{display:inline-block;background:var(--ink);color:#fff;padding:12px 22px;border-radius:40px;text-decoration:none;font-weight:600}
+.button:hover{background:var(--link);color:#fff}
+.icon svg{width:1.15em;height:1.15em;vertical-align:-.2em;fill:currentColor}
+main,footer{max-width:1088px;margin:auto;padding:0 24px}
+section{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-size:2rem}
+article{margin-bottom:40px;max-width:40rem}
+article p{margin:6px 0;overflow-wrap:anywhere}
+h3{font-size:1.45rem}
+h3 a{text-decoration:none}
+.meta{color:var(--soft);font-size:.9rem}
+dt{font-weight:600}
+dd{margin:0 0 12px}
+footer{padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:16px 32px}
+footer h2{width:100%;font-size:clamp(2rem,6vw,4rem)}
+@media(max-width:700px){section,.intro{grid-template-columns:1fr}.intro img{max-width:200px}nav{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.button{display:none}.hero{background:none}section{padding:24px 0}}
